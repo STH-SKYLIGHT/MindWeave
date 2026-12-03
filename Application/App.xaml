@@ -1,0 +1,86 @@
+<Application x:Class="MindWeave.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:MindWeave">
+  <Application.Resources>
+    <SolidColorBrush x:Key="WindowBase" Color="#121213"/>
+    <SolidColorBrush x:Key="TextPrimary" Color="#E6E6E2"/>
+    <SolidColorBrush x:Key="TextSecondary" Color="#B5B5AF"/>
+    <SolidColorBrush x:Key="TextMuted" Color="#92928D"/>
+    <SolidColorBrush x:Key="AccentGold" Color="#E8E04A"/>
+    <SolidColorBrush x:Key="AccentBlue" Color="#94BFCB"/>
+    <SolidColorBrush x:Key="PanelLine" Color="#304D5050"/>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Padding" Value="14,9"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid Background="Transparent"><local:ResinSurface x:Name="Surface" Hover="{TemplateBinding IsMouseOver}"/><ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Active" Value="True"/></Trigger>
+          <Trigger Property="Tag" Value="active"><Setter TargetName="Surface" Property="Active" Value="True"/><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="TextButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Grid Background="Transparent"><local:ResinSurface x:Name="Surface" Quiet="True" Hover="{TemplateBinding IsMouseOver}"/><ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Active" Value="True"/></Trigger>
+          <Trigger Property="Tag" Value="active"><Setter TargetName="Surface" Property="Active" Value="True"/><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Style>
+    <Style x:Key="SectionTitle" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource TextMuted}"/><Setter Property="Margin" Value="0,18,0,8"/><Setter Property="FontSize" Value="12"/></Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Padding" Value="11,9"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="CaretBrush" Value="{StaticResource AccentGold}"/><Setter Property="SelectionBrush" Value="#507094A3"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Grid><local:ResinSurface Hover="{TemplateBinding IsKeyboardFocusWithin}"/><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/></Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="PasswordBox">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Padding" Value="11,9"/><Setter Property="CaretBrush" Value="{StaticResource AccentGold}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="PasswordBox"><Grid><local:ResinSurface Hover="{TemplateBinding IsKeyboardFocusWithin}"/><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/></Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ListBox"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/></Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Padding" Value="12,10"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Grid Background="Transparent"><local:ResinSurface Quiet="True" Hover="{TemplateBinding IsMouseOver}" Active="{TemplateBinding IsSelected}"/><ContentPresenter Margin="{TemplateBinding Padding}"/></Grid><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="TreeViewItem">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TreeViewItem"><StackPanel>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><local:ResinSurface Grid.ColumnSpan="2" Quiet="True" Active="{TemplateBinding IsSelected}"/>
+          <ToggleButton x:Name="Expander" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{StaticResource TextMuted}" Focusable="False"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"><TextBlock x:Name="Arrow" Text="›" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Arrow" Property="Text" Value="⌄"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
+          <ContentPresenter Grid.Column="1" ContentSource="Header" Margin="3,10,8,10"/>
+        </Grid><ItemsPresenter x:Name="Children" Margin="16,0,0,0"/>
+      </StackPanel><ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="False"><Setter TargetName="Children" Property="Visibility" Value="Collapsed"/></Trigger><Trigger Property="HasItems" Value="False"><Setter TargetName="Expander" Property="Visibility" Value="Hidden"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
+        <local:ResinSurface Hover="{TemplateBinding IsMouseOver}"/>
+        <ToggleButton Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ClickMode="Press"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border Background="Transparent"/></ControlTemplate></ToggleButton.Template></ToggleButton>
+        <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="12,10,34,10" IsHitTestVisible="False"/>
+        <TextBlock Text="⌄" HorizontalAlignment="Right" Margin="0,0,12,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+          <Border Background="#FF2A2B2C" BorderBrush="#46525250" BorderThickness="1" CornerRadius="6" Padding="5" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Margin="0,5,0,0"><ScrollViewer MaxHeight="300"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border>
+        </Popup>
+      </Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Padding" Value="12,10"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Grid Background="Transparent"><local:ResinSurface Quiet="True" Hover="{TemplateBinding IsHighlighted}" Active="{TemplateBinding IsSelected}"/><ContentPresenter Margin="{TemplateBinding Padding}"/></Grid><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="{StaticResource AccentGold}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ContextMenu"><Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ContextMenu"><Border Background="#FF292A2B" CornerRadius="6" BorderBrush="#48525250" BorderThickness="1" Padding="5" MinWidth="230"><ItemsPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="MenuItem"><Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="Padding" Value="14,11"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="MenuItem"><Grid Background="Transparent"><local:ResinSurface Quiet="True" Hover="{TemplateBinding IsHighlighted}"/><ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}"/></Grid><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox"><Grid Background="Transparent">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="24"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Width="16" Height="16" CornerRadius="4" BorderThickness="1" BorderBrush="#737B7D78" Background="#30202020"><TextBlock x:Name="Check" Text="✓" Foreground="{StaticResource AccentGold}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" FontSize="12"/></Border>
+        <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+      </Grid><ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Check" Property="Visibility" Value="Visible"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".35"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ToolTip"><Setter Property="Background" Value="#F02B2C2D"/><Setter Property="Foreground" Value="{StaticResource TextPrimary}"/><Setter Property="BorderBrush" Value="#40565656"/></Style>
+  </Application.Resources>
+</Application>

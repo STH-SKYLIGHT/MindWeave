@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeFrameworkVersion>8.0.21</RuntimeFrameworkVersion>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12.0</LangVersion>
+    <AssemblyName>MindWeave</AssemblyName>
+    <RootNamespace>MindWeave</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\MindWeave.ico</ApplicationIcon>
+    <Version>0.1.3</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\EventWorkflowGlass.png" />
+    <Resource Include="Assets\MindWeave.ico" />
+    <Content Include="Assets\editorclick.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="MindWeave.ps1" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
