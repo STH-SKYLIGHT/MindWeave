@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/Data/
+Build/
+Release/
+Preview/
+.vs/
+*.user
+*.suo
+*.tmp
+__pycache__/
+*.pyc
+.env
+.env.*
